@@ -38,13 +38,15 @@ const SECTIONS: { heading: string; body: ReactNode }[] = [
         the extension map suggestions back to your bookmarks). When you reject
         the same suggestion twice, a short &ldquo;don&rsquo;t suggest&rdquo;
         note is added to later requests so it stays away; it can contain a
-        cleaned link, a group name or a bookmark ID. Before sending, query
-        strings and fragments are stripped, embedded credentials are removed,
-        and private or loopback hosts are reduced to their origin. Protected
-        folders, the Bookmarks Bar (while &ldquo;Never touch the Bookmarks
-        Bar&rdquo; is on), and protected domains are never sent. This happens
-        under your own AI subscription or key and is subject to that
-        provider&apos;s policy.
+        cleaned link, a group name or a bookmark ID (never for bookmark
+        deletions or folder removals, which aren&rsquo;t AI suggestions). Before
+        sending, query strings and fragments are stripped, embedded credentials
+        are removed, and private or loopback hosts are reduced to their origin.
+        Protected folders, the Bookmarks Bar (while &ldquo;Never touch the
+        Bookmarks Bar&rdquo; is on), and protected domains are never sent,
+        except for whatever you type into a command yourself, which is sent as
+        written. This happens under your own AI subscription or key and is
+        subject to that provider&apos;s policy.
       </p>
     ),
   },
@@ -56,8 +58,9 @@ const SECTIONS: { heading: string; body: ReactNode }[] = [
         checks (plain HTTP requests from your browser to the bookmarked sites
         themselves), grouping rules, duplicate removal, snoozing, and bookmark
         backups are processed entirely on your machine. None of that is sent to
-        an AI provider. Bookmarks are sent only by &ldquo;Sort bookmarks&rdquo;,
-        as described above.
+        an AI provider. Bookmarks are sent only by &ldquo;Sort bookmarks&rdquo;
+        (and, as a bookmark ID, in a &ldquo;don&rsquo;t suggest&rdquo; note
+        about a sorting suggestion you rejected twice), as described above.
       </p>
     ),
   },
