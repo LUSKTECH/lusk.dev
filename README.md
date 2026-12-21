@@ -70,7 +70,6 @@ Copy `.env.example` to `.env.local`. Only `NEXT_PUBLIC_SITE_URL` is required —
 | `SENTRY_AUTH_TOKEN`      | No       | Sentry source map uploads   |
 | `NETLIFY_AUTH_TOKEN`     | No       | Netlify deployment token    |
 | `CODECOV_TOKEN`          | No       | Codecov upload token        |
-| `SONAR_TOKEN`            | No       | SonarQube analysis token    |
 | `LHCI_GITHUB_APP_TOKEN`  | No       | Lighthouse CI token         |
 | `SNYK_TOKEN`             | No       | Snyk vulnerability scanning |
 | `DISCORD_WEBHOOK_URL`    | No       | CI/CD Discord notifications |
