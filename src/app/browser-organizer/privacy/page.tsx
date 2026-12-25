@@ -32,21 +32,23 @@ const SECTIONS: { heading: string; body: ReactNode }[] = [
         Open tab titles and URLs are sent to the backend you selected to compute
         tab groupings, stale-tab suggestions, bookmark recommendations, and
         typed commands; for a typed command, the text you type is sent as well.
-        If you turn on &ldquo;Sort bookmarks&rdquo; (off by default), the title,
-        URL, folder path and browser-assigned ID of each bookmark being sorted
-        are also sent, along with your folder names and their IDs (the IDs let
-        the extension map suggestions back to your bookmarks). When you reject
-        the same suggestion twice, a short &ldquo;don&rsquo;t suggest&rdquo;
-        note is added to later requests so it stays away; it can contain a
-        cleaned link, a group name or a bookmark ID (never for bookmark
-        deletions or folder removals, which aren&rsquo;t AI suggestions). Before
-        sending, query strings and fragments are stripped, embedded credentials
-        are removed, and private or loopback hosts are reduced to their origin.
-        Protected folders, the Bookmarks Bar (while &ldquo;Never touch the
-        Bookmarks Bar&rdquo; is on), and protected domains are never sent,
-        except for whatever you type into a command yourself, which is sent as
-        written. This happens under your own AI subscription or key and is
-        subject to that provider&apos;s policy.
+        When a command asks about bookmarked tabs, your bookmarks are compared
+        on your machine and not sent. If you turn on &ldquo;Sort
+        bookmarks&rdquo; (off by default), the title, URL, folder path and
+        browser-assigned ID of each bookmark being sorted are also sent, along
+        with your folder names and their IDs (the IDs let the extension map
+        suggestions back to your bookmarks). When you reject the same suggestion
+        twice, a short &ldquo;don&rsquo;t suggest&rdquo; note is added to later
+        requests so it stays away; it can contain a cleaned link, a group name
+        or a bookmark ID (never for bookmark deletions or folder removals, which
+        aren&rsquo;t AI suggestions). Before sending, query strings and
+        fragments are stripped, embedded credentials are removed, and private or
+        loopback hosts are reduced to their origin. Protected folders, the
+        Bookmarks Bar (while &ldquo;Never touch the Bookmarks Bar&rdquo; is on),
+        and protected domains are never sent, except for whatever you type into
+        a command yourself, which is sent as written. This happens under your
+        own AI subscription or key and is subject to that provider&apos;s
+        policy.
       </p>
     ),
   },
